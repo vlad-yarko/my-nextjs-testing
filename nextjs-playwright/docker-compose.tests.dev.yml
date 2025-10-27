@@ -1,0 +1,37 @@
+# version: "3.9"
+
+
+services:
+  application:
+    build:
+      context: .
+      dockerfile: ./Dockerfile.application
+      args:
+        NODE_VERSION: "20-alpine"
+      target: dev
+    container_name: application
+    ports:
+      - 3000:3000
+    # volumes:
+    #   - type: bind
+    #     source: ./
+    #     target: /app
+    #   - type: volume
+    #     target: /app/node_modules
+    environment:
+      NODE_ENV: development
+
+  tests:
+    build:
+      context: ./tests
+      dockerfile: ./Dockerfile.tests
+      target: dev
+    container_name: tests
+    depends_on:
+      - application
+    environment:
+      BASE_URL: http://application:3000
+    # volumes:
+    #   - ./playwright-report:/app/playwright-report
+    #   - ./test-results:/app/test-results
+

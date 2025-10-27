@@ -1,0 +1,35 @@
+ARG NODE_VERSION=20-alpine
+
+
+###
+FROM node:${NODE_VERSION} AS base
+
+WORKDIR /tests
+
+
+###
+FROM base AS dev
+
+COPY package*.json ./
+
+RUN npm install
+RUN npx playwright install --with-deps
+
+COPY . .
+
+ENTRYPOINT [ "npx" ]
+CMD [ "playwright", "test", "--ui" ]
+
+
+###
+FROM base AS prod
+
+COPY package*.json ./
+
+RUN npm install
+RUN npx playwright install
+
+COPY . .
+
+ENTRYPOINT [ "npx" ]
+CMD [ "playwright", "test", "--ui" ]

@@ -12,8 +12,8 @@ export default function InputComponent() {
 
     return (
         <div>
-            <input type="text" onChange={updateValue} className="bg-amber-500 rounded-lg shadow-xl border-2 border-amber-800"/>
-            <p>{value}</p>
+            <input type="text" placeholder="input field" onChange={updateValue} className="bg-amber-500 rounded-lg shadow-xl border-2 border-amber-800"/>
+            <p data-testid="output">{value}</p>
         </div>
     )
 }

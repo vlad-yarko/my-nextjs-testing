@@ -31,6 +31,8 @@ services:
       - application
     environment:
       BASE_URL: http://application:3000
+    volumes:
+      - ./playwright-report:/app/playwright-report
     # volumes:
     #   - ./playwright-report:/app/playwright-report
     #   - ./test-results:/app/test-results
